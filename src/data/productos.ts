@@ -59,7 +59,7 @@ export const productos: Producto[] = [
     medida: "Ø 25 mm × 200 mm",
     precio: 42000,
     media: [{ tipo: "imagen", src: "/media/tractor-25-1.png" }],
-    url: "https://www.mercadolibre.com.ar/perno-de-enganche-tractor-25mm-x-200mm-de-largo/up/MLAU5416537150",
+    url: "https://www.mercadolibre.com.ar/up/MLAU6042970157",
   },
   {
     id: "tractor-28",
