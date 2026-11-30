@@ -1,7 +1,11 @@
 // Punto de entrada: arma la grilla de cards desde el catálogo y activa los carruseles.
 // Nota de seguridad: se usa innerHTML con los datos de productos.ts, que son estáticos
 // y controlados por nosotros (no hay input de usuario), así que no hay riesgo de XSS.
+import { inject } from "@vercel/analytics";
 import { productos, type Producto, type MediaItem } from "./data/productos";
+
+// Activa el contador de visitas de Vercel Web Analytics.
+inject();
 
 // Subtítulo naranja según la categoría del perno.
 const SUBTITULOS: Record<Producto["categoria"], string> = {
@@ -150,3 +154,39 @@ if (grid) {
 
   grid.querySelectorAll<HTMLElement>(".foto").forEach(activarCarrusel);
 }
+
+// Texto de categoría para el nombre del producto en los datos estructurados.
+const CATEGORIA_NOMBRE: Record<Producto["categoria"], string> = {
+  "Camioneta / Auto": "para camioneta y auto",
+  Camioneta: "para camioneta",
+  Tractor: "para tractor",
+};
+
+// Inyecta datos estructurados (JSON-LD) de cada perno para que Google muestre
+// nombre, precio y disponibilidad en los resultados de búsqueda.
+function inyectarDatosProductos(): void {
+  const SITIO = "https://pernosan.vercel.app";
+  const items = productos.map((p) => ({
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `Perno de enganche ${CATEGORIA_NOMBRE[p.categoria]} ${p.medida}`,
+    image: p.media[0] ? `${SITIO}${p.media[0].src}` : `${SITIO}/img/logo.png`,
+    description: `Perno de enganche ${p.medida} en acero SAE 1045, hecho a mano en Ayacucho. Incluye alfiler de seguridad.`,
+    material: "Acero SAE 1045",
+    brand: { "@type": "Brand", name: "Pernos A-N" },
+    offers: {
+      "@type": "Offer",
+      price: p.precio,
+      priceCurrency: "ARS",
+      availability: "https://schema.org/InStock",
+      url: p.url,
+    },
+  }));
+
+  const script = document.createElement("script");
+  script.type = "application/ld+json";
+  script.textContent = JSON.stringify(items);
+  document.head.appendChild(script);
+}
+
+inyectarDatosProductos();

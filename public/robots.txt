@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pernosan.vercel.app/sitemap.xml

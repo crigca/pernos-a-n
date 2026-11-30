@@ -10,9 +10,12 @@
     />
     <meta name="theme-color" content="#f05a14" />
     <link rel="icon" type="image/png" href="/img/logo.png" />
+    <link rel="canonical" href="https://pernosan.vercel.app/" />
 
     <!-- Open Graph: preview al compartir el link en WhatsApp / Instagram. -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pernos A-N" />
+    <meta property="og:locale" content="es_AR" />
     <meta property="og:url" content="https://pernosan.vercel.app/" />
     <meta property="og:title" content="Pernos A-N — Pernos de enganche hechos a mano" />
     <meta
@@ -37,6 +40,26 @@
     />
 
     <link rel="stylesheet" href="/src/style.css" />
+
+    <!-- Datos del negocio para Google (búsquedas locales). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Pernos A-N",
+        "description": "Taller que fabrica a mano pernos de enganche para camioneta, auto y tractor en acero SAE 1045. Ventas por Mercado Libre con envíos a todo el país.",
+        "url": "https://pernosan.vercel.app/",
+        "image": "https://pernosan.vercel.app/img/logo.png",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ayacucho",
+          "addressRegion": "Buenos Aires",
+          "addressCountry": "AR"
+        },
+        "areaServed": "AR",
+        "sameAs": ["https://www.instagram.com/pernos.a.n/"]
+      }
+    </script>
   </head>
   <body>
     <header class="header">
